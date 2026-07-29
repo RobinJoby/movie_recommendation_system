@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/* ── Custom design tokens (Tailwind v4 @theme) ──────────────────────── */
+@theme {
+  --color-surface-900: #0a0a0f;
+  --color-surface-800: #12121a;
+  --color-surface-700: #1a1a26;
+  --color-surface-600: #23233a;
+
+  --color-accent-500: #a855f7;
+  --color-accent-400: #c084fc;
+  --color-accent-300: #d8b4fe;
+
+  --color-gold-500: #f59e0b;
+  --color-gold-400: #fbbf24;
+
+  --font-display: "Outfit", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+/* ── Global base styles ──────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-surface-900);
+  color: #e2e8f0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Skeleton shimmer animation ──────────────────────────────────────── */
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-700) 25%,
+    var(--color-surface-600) 50%,
+    var(--color-surface-700) 75%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
+  border-radius: 0.75rem;
+}
+
+/* ── Glow ring utility ───────────────────────────────────────────────── */
+.glow-ring {
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.25),
+    0 0 60px rgba(168, 85, 247, 0.1);
+}
+
+/* ── Fade-in for cards ───────────────────────────────────────────────── */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.5s ease-out both;
+}

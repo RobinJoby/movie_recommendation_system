@@ -1,0 +1,6 @@
+# Large ML model files (use Git LFS or download separately)
+models/*.pkl
+
+# OS
+.DS_Store
+Thumbs.db
